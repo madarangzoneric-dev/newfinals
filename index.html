@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ericzon's Coffee - Home</title>
+    <script src="http://googleusercontent.com/supabase-js/v2"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+
+</head>
+<body>
+
+   <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+        <img src="images/360_F_1459244193_ovlRaPxv8hzw6ZjnvV7ipfcMe9FU22g1.jpg" alt="Ericzon's Coffee Logo">
+        <span>Ericzon's Coffee</span>
+    </a>
+    
+    <div class="nav-links-container">
+        <div class="nav-links">
+            <a href="menu.html">Menu</a>
+            <a href="locations.html">Locations</a>
+            <a href="about-us.html">About Us</a>
+        </div>
+    </div>
+
+    <div class="nav-actions">
+        </div>
+    
+    <button class="hamburger" id="hamburger-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+</nav>
+
+    <header class="hero-slider">
+        <div class="slider-container">
+            <div class="slide active" style="background-image: url('images/64afcbc1a971034820521dca2c6d1a02.jpg');">
+                <div class="slide-content">
+                    <h1>Experience Authentic Coffee</h1>
+                    <p>Brewed with passion, served with a smile.</p>
+                    <a href="menu.html" class="btn btn-primary">View Our Menu</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('images/64afcbc1a971034820521dca2c6d1a02.jpg');">
+                 <div class="slide-content">
+                    <h1>Your Daily Dose of Delight</h1>
+                    <p>Discover new flavors and classic favorites.</p>
+                    <a href="menu.html" class="btn btn-primary">Explore Drinks</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('images/64afcbc1a971034820521dca2c6d1a02.jpg');">
+                 <div class="slide-content">
+                    <h1>Cozy Ambiance, Perfect Brew</h1>
+                    <p>Your favorite spot to relax and recharge.</p>
+                    <a href="locations.html" class="btn btn-primary">Find a Store</a>
+                </div>
+            </div>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+        </div>
+    </header>
+
+    <main>
+        <section class="featured-products">
+            <h2 data-aos="fade-up">Our Signature Drinks</h2>
+            <div class="product-grid">
+                <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="images/9ff809d4ce54f3028be1771c0ad5f169.jpg" alt="Caramel Iced Latte">
+                    <h3>Caramel Iced Latte</h3>
+                    <a href="menu.html" class="btn btn-secondary">Learn More</a>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="images/aa98f3e1861d5d63ed43089556c66c83.jpg" alt="Classic Cold Brew">
+                    <h3>Classic Cold Brew</h3>
+                    <a href="menu.html" class="btn btn-secondary">Learn More</a>
+                </div>
+                <div class="product-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="images/mocha-frappuccino-1.jpg" alt="Mocha Frappuccino">
+                    <h3>Mocha Frappuccino</h3>
+                    <a href="menu.html" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="signInModal" class="modal">
+    <div class="modal-content auth-modal" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">
+        <span class="close-btn" id="closeSignInModal">&times;</span>
+        <div class="auth-icon"><img src="https://api.iconify.design/solar/user-circle-bold-duotone.svg?color=%23ffffff" alt="User Icon"></div>
+        <h2>User Login</h2>
+        <form id="signInForm">
+            <div class="form-group-icon">
+                <img src="https://api.iconify.design/material-symbols/mail-outline.svg?color=%23ffffff" class="input-icon">
+                <input type="text" id="signInIdentifier" placeholder="Email or Username" required>
+            </div>
+            <div class="form-group-icon">
+                <img src="https://api.iconify.design/material-symbols/lock-outline.svg?color=%23ffffff" class="input-icon">
+                <input type="password" id="signInPassword" placeholder="Password" required>
+            </div>
+
+            <div class="form-options" style="justify-content: flex-start; margin-top: -10px; margin-bottom: 20px;">
+                <label class="remember-me"><input type="checkbox" id="showSignInPassword"> Show Password</label>
+            </div>
+            
+            <div class="form-options">
+                <label class="remember-me"><input type="checkbox"> Remember me</label>
+                <a href="#" id="showForgotPassword">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn btn-auth">LOGIN</button>
+        </form>
+        <p class="switch-form-text">Don't have an account? <a href="#" id="showJoinNow">Join now</a></p>
+    </div>
+</div>
+
+    <div id="joinNowModal" class="modal">
+        <div class="modal-content auth-modal" style="background: linear-gradient(135deg, #a6c1ee 0%, #fbc2eb 100%);">
+            <span class="close-btn" id="closeJoinNowModal">&times;</span>
+             <div class="auth-icon"><img src="https://api.iconify.design/solar/user-plus-bold-duotone.svg?color=%23ffffff" alt="User Plus Icon"></div>
+            <h2>Create Account</h2>
+            <form id="joinNowForm">
+                 <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/person-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="text" id="joinUsername" placeholder="Username" required>
+                </div>
+                <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/mail-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="email" id="joinEmail" placeholder="Email Address" required>
+                </div>
+                <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/lock-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="password" id="joinPassword" placeholder="Password" required>
+                </div>
+                <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/lock-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="password" id="joinConfirmPassword" placeholder="Confirm Password" required>
+                </div>
+                <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/help-outline.svg?color=%23ffffff" class="input-icon">
+                    <select id="joinSecretQuestion" required class="custom-select">
+                        <option value="" disabled selected>Select a secret question...</option>
+                        <option value="pet">What is your first pet's name?</option>
+                        <option value="mother">What is your mother's maiden name?</option>
+                        <option value="city">In what city were you born?</option>
+                    </select>
+                </div>
+                 <div class="form-group-icon">
+                    <img src="https://api.iconify.design/material-symbols/edit-outline.svg?color=%23ffffff" class="input-icon">
+                    <input type="text" id="joinSecretAnswer" placeholder="Your secret answer" required>
+                </div>
+                <div class="form-options" style="justify-content: flex-start;">
+                    <label class="remember-me"><input type="checkbox" id="showJoinPassword"> Show Password</label>
+               </div>
+                <button type="submit" class="btn btn-auth">CREATE ACCOUNT</button>
+            </form>
+            <p class="switch-form-text">Already have an account? <a href="#" id="showSignIn">Sign in</a></p>
+        </div>
+    </div>
+
+    <div id="customerServiceModal" class="modal">
+    <div class="modal-content auth-modal" style="background: linear-gradient(135deg, #4E342E 0%, #2b2b2b 100%);">
+        <span class="close-btn" id="closeCustomerServiceModal">&times;</span>
+        <div class="auth-icon"><img src="https://api.iconify.design/material-symbols/mail-outline.svg?color=%23ffffff" alt="Mail Icon"></div>
+        <h2>Customer Service</h2>
+        <p class="switch-form-text" style="margin-top: -20px; margin-bottom: 20px;">Send us your feedback or inquiry.</p>
+        <form id="feedbackForm">
+             <div class="form-group-icon">
+                <img src="https://api.iconify.design/material-symbols/person-outline.svg?color=%23ffffff" class="input-icon">
+                <input type="text" id="feedbackName" placeholder="Your Name" required disabled>
+            </div>
+            <div class="form-group-icon">
+                <img src="https://api.iconify.design/material-symbols/mail-outline.svg?color=%23ffffff" class="input-icon">
+                <input type="email" id="feedbackEmail" placeholder="Your Email" required disabled>
+            </div>
+            <div class="form-group-icon">
+                 <textarea id="feedbackMessage" placeholder="Your message..." required rows="4" style="/* Basic styling for textarea */ width: 100%; background: transparent; border: 1px solid rgba(255,255,255,0.5); color: white; padding: 10px; font-size: 1rem; border-radius: 8px; box-sizing: border-box; resize: vertical;"></textarea>
+            </div>
+            <button type="submit" class="btn btn-auth">SEND MESSAGE</button>
+        </form>
+    </div>
+</div>
+
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content auth-modal" style="background: linear-gradient(135deg, #6c757d 0%, #343a40 100%);">
+            <span class="close-btn" id="closeForgotPasswordModal">&times;</span>
+            <div class="auth-icon"><img src="https://api.iconify.design/solar/key-minimalistic-square-3-bold-duotone.svg?color=%23ffffff" alt="Key Icon"></div>
+            <div id="forgot-step-1">
+                <h2>Find Your Account</h2>
+                <form id="findAccountForm">
+                    <div class="form-group-icon">
+                        <img src="https://api.iconify.design/material-symbols/mail-outline.svg?color=%23ffffff" class="input-icon">
+                        <input type="text" id="findUserIdentifier" placeholder="Enter your Email or Username" required>
+                    </div>
+                    <button type="submit" class="btn btn-auth">FIND ACCOUNT</button>
+                </form>
+            </div>
+            <div id="forgot-step-2" style="display: none;">
+                <h2>Verify Your Identity</h2>
+                <p class="switch-form-text" style="margin-top: -15px;"><strong>Question:</strong> <span id="displaySecretQuestion"></span></p>
+                <form id="verifyAnswerForm">
+                    <div class="form-group-icon">
+                        <img src="https://api.iconify.design/material-symbols/edit-outline.svg?color=%23ffffff" class="input-icon">
+                        <input type="text" id="verifySecretAnswer" placeholder="Your secret answer" required>
+                    </div>
+                    <button type="submit" class="btn btn-auth">VERIFY</button>
+                </form>
+            </div>
+            <div id="forgot-step-3" style="display: none;">
+                 <h2>Reset Password</h2>
+                 <p class="switch-form-text" style="margin-top: -15px; margin-bottom: 20px;">Setting a new password for <strong id="userToResetDisplay"></strong></p>
+                <form id="resetPasswordForm">
+                    <div class="form-group-icon">
+                        <img src="https://api.iconify.design/material-symbols/lock-outline.svg?color=%23ffffff" class="input-icon">
+                        <input type="password" id="resetNewPassword" placeholder="New Password" required>
+                    </div>
+                    <div class="form-group-icon">
+                        <img src="https://api.iconify.design/material-symbols/lock-outline.svg?color=%23ffffff" class="input-icon">
+                        <input type="password" id="resetConfirmPassword" placeholder="Confirm New Password" required>
+                    </div>
+                     <div class="form-options" style="justify-content: flex-start;">
+                        <label class="remember-me"><input type="checkbox" id="showResetPassword"> Show Password</label>
+                   </div>
+                    <button type="submit" class="btn btn-auth">RESET PASSWORD</button>
+                </form>
+            </div>
+            <p class="switch-form-text">Remember your password? <a href="#" id="backToSignIn">Sign in</a></p>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>About Us</h4>
+            <p>Bringing you the finest coffee since 2025. Ericzon's Coffee is a place of warmth, community, and perfectly roasted beans.</p>
+        </div>
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <div class="footer-section">
+    <h4>Contact & Support</h4>
+    <ul>
+        <li>Phone: +44 20 3047 2656</li>
+        <li>Email: support@ericzonscoffee.com</li>
+        <li><a href="#" id="openCustomerService">Customer Service</a></li>
+    </ul>
+</div>
+            <ul>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="locations.html">Locations</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/ericzon.santos.madarang" target="_blank" rel="noopener noreferrer">
+                    <img src="https://api.iconify.design/bxl/facebook-circle.svg?color=white" alt="Facebook">
+                </a>
+                <a href="https://www.instagram.com/starbucks/?hl=en" target="_blank" rel="noopener noreferrer">
+                    <img src="https://api.iconify.design/bxl/instagram-alt.svg?color=white" alt="Instagram">
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2025 Ericzon's Coffee | All Rights Reserved
+    </div>
+    </footer>
+     
+    <script src="transition.js"></script>
+    <script src="script.js"></script>
+    <script src="order-script.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>AOS.init({duration: 800, once: true});</script>
+</body>
+</html>
